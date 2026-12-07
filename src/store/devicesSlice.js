@@ -9,7 +9,7 @@ export const createDevice = createAsyncThunk('devices/create', async (data, { re
   try {
     return await devicesService.create(data)
   } catch (error) {
-    return rejectWithValue(error)
+    return rejectWithValue({ message: error.message, kind: error.kind, fields: error.fields })
   }
 })
 
@@ -17,7 +17,7 @@ export const updateDevice = createAsyncThunk('devices/update', async ({ id, data
   try {
     return await devicesService.update(id, data)
   } catch (error) {
-    return rejectWithValue(error)
+    return rejectWithValue({ message: error.message, kind: error.kind, fields: error.fields })
   }
 })
 
@@ -26,7 +26,7 @@ export const removeDevice = createAsyncThunk('devices/remove', async (id, { reje
     await devicesService.remove(id)
     return id
   } catch (error) {
-    return rejectWithValue(error)
+    return rejectWithValue({ message: error.message, kind: error.kind, fields: error.fields })
   }
 })
 

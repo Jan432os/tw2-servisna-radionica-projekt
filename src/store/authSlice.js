@@ -5,7 +5,7 @@ export const login = createAsyncThunk('auth/login', async (credentials, { reject
   try {
     const { token, user } = await authService.login(credentials)
     localStorage.setItem('token', token)
-    return user
+    return { token, user }
   } catch (error) {
     return rejectWithValue(error.message)
   }
@@ -47,8 +47,8 @@ const authSlice = createSlice({
       })
       .addCase(login.fulfilled, (state, action) => {
         state.status = 'success'
-        state.user = action.payload
-        state.token = localStorage.getItem('token')
+        state.user = action.payload.user
+        state.token = action.payload.token
       })
       .addCase(login.rejected, (state, action) => {
         state.status = 'error'

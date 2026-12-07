@@ -1,18 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export function useFetch(fetchFn, deps = []) {
   const [status, setStatus] = useState('loading')
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
-  const fetchFnRef = useRef(fetchFn)
-  fetchFnRef.current = fetchFn
 
   useEffect(() => {
     let cancelled = false
     setStatus('loading')
     setError(null)
 
-    fetchFnRef.current()
+    fetchFn()
       .then((result) => {
         if (cancelled) return
         setData(result)

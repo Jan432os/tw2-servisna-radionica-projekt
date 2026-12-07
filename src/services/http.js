@@ -10,7 +10,7 @@ export class RequestError extends Error {
     this.name = 'RequestError'
     this.kind = kind
     this.status = status
-    this.fields = fields ?? {}
+    this.fields = fields
   }
 }
 
